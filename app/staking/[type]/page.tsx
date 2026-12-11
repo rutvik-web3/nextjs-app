@@ -2,6 +2,7 @@
 
 import { Metadata, ResolvingMetadata } from "next"
 import { Suspense } from "react";
+import NotFound from "./not-found";
 
 
 type Props = {
@@ -29,6 +30,10 @@ export default function StakingTypePage(props: Props) {
 async function PageContent({params, searchParams}: Props) {
   const { type } = await params;
   const { wallet } = await searchParams;
+  const STAKING_TYPES = ["eth", "sol", "matic"];
+  if (!STAKING_TYPES.includes(type)) {
+    return <NotFound />;
+  }
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-center py-32 px-16 bg-white dark:bg-black sm:items-start">
