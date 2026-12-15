@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Navbar() {
     return (
-        <nav className="bg-light p-4">
+        <div className="bg-light p-4">
             <div className="container mx-auto w-100% flex items-center justify-between">
                 <div className="flex items-center justify-start  gap-4">
                     <Image
@@ -23,6 +23,6 @@ export default function Navbar() {
                     <Link href="/contact" className="text-foreground hover:text-button">Contact</Link>
                 </div>
             </div>
-        </nav>
+        </div>
     );
 }
