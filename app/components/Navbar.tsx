@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import WalletButton from "./WalletButton";
 
 export default function Navbar() {
     return (
@@ -16,11 +17,12 @@ export default function Navbar() {
                         />
                     <div className="text-button font-semibold text-xl">With React</div>
                 </div>
-                <div className="space-x-4 uppercase font-semibold">
+                <div className="flex items-center space-x-4 uppercase font-semibold">
                     <Link href="/" className="text-foreground hover:text-button">Home</Link>
                     <Link href="/about" className="text-foreground hover:text-button">About</Link>
                     <Link href="/staking" className="text-foreground hover:text-button">Staking</Link>
                     <Link href="/contact" className="text-foreground hover:text-button">Contact</Link>
+                    <WalletButton/>
                 </div>
             </div>
         </div>

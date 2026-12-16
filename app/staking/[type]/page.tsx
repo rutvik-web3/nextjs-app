@@ -3,6 +3,7 @@ import { Metadata } from "next"
 import { Suspense } from "react";
 import NotFound from "./not-found";
 import LivePrice from "@/app/components/LivePrice";
+import StakeForm from "@/app/components/StakeForm";
 
 
 type Props = {
@@ -56,6 +57,7 @@ async function PageContent({params, searchParams}: Props) {
         <p>Wallet: {wallet}</p>
         <p>Initial Price: {price} USD</p>
        <LivePrice coinId={coinId} initialPrice={price} />
+       <StakeForm />
       </main>
     </div>
   );
