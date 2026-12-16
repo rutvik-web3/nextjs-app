@@ -9,7 +9,7 @@ export default function StakeForm() {
     const submit = useRef(0);
     const [amount, setAmount] = useState("");
     const isValid = Number(amount) > 0;
-     const walletContext = useWallet();
+    const walletContext = useWallet();
     console.log("walletContext in StakeForm =", walletContext);
 
     const submitNow = (e) => {
@@ -24,15 +24,7 @@ export default function StakeForm() {
     },[])
 
   return (
-    <form className="flex flex-col gap-4" 
-        // onSubmit={submitNow}
-        onSubmit={(e) => {
-        e.preventDefault();
-        console.log("Stake", amount);
-        // setAmount("");
-        inputRef.current?.focus();
-      }}
-    >
+    <form className="flex flex-col gap-4" onSubmit={submitNow}>
       <label htmlFor="amount">Amount to stake   for wallet {walletContext.address}:</label>
       <input 
         ref={inputRef}
