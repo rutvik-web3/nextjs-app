@@ -1,3 +1,5 @@
+"use client";
+
 import StakeCounter from "../components/StakeCounter";
 
 export default function Staking() {

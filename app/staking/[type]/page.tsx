@@ -1,8 +1,8 @@
-// "use client";
 
-import { Metadata, ResolvingMetadata } from "next"
+import { Metadata } from "next"
 import { Suspense } from "react";
 import NotFound from "./not-found";
+import LivePrice from "@/app/components/LivePrice";
 
 
 type Props = {
@@ -10,7 +10,7 @@ type Props = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }
 
-export async function generateMetadata({ params, searchParams }: Props, parent: ResolvingMetadata): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   // read route params
   const { type } = await params;
   const { wallet } = await searchParams;
@@ -21,7 +21,7 @@ export async function generateMetadata({ params, searchParams }: Props, parent: 
 
 export default function StakingTypePage(props: Props) {
   return (
-     <Suspense fallback={<p>Loading staking details...</p>}>
+    <Suspense fallback={<p>Loading staking details...</p>}>
       <PageContent {...props} />
     </Suspense>
   )
@@ -54,8 +54,8 @@ async function PageContent({params, searchParams}: Props) {
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-center py-32 px-16">
         <h1>Staking Type : {type}</h1>
         <p>Wallet: {wallet}</p>
-        <p>Price: {price} USD</p>
-       
+        <p>Initial Price: {price} USD</p>
+       <LivePrice coinId={coinId} initialPrice={price} />
       </main>
     </div>
   );
