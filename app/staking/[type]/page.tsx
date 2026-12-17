@@ -38,6 +38,7 @@ async function getPrice(coinId: string) {
     `https://api.coingecko.com/api/v3/simple/price?ids=${coinId}&vs_currencies=usd`
   );
   const data = await res.json();
+  if (data?.status?.error_code) return 0;
   return data[coinId].usd;
 }
 

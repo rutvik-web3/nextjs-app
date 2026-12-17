@@ -10,13 +10,12 @@ export default function StakeForm() {
     const [amount, setAmount] = useState("");
     const isValid = Number(amount) > 0;
     const walletContext = useWallet();
-    console.log("walletContext in StakeForm =", walletContext);
 
     const submitNow = (e) => {
         e.preventDefault();
         const amount = (e.target as any).amount.value;
-        // alert(`Staking ${amount} tokens...`);
-        console.log(amount,e);
+        submit.current++;
+        console.log("submit", submit.current);
     }
 
     useEffect(()=>{
@@ -35,7 +34,7 @@ export default function StakeForm() {
         value={amount}
         onChange={(e) => setAmount(e.target.value)}
       />
-      <button type="submit" ref={submit} className="bg-blue-500 text-white p-2 rounded disabled:opacity-30" disabled={!isValid || !walletContext.address}>Stake</button>
+      <button type="submit" className="bg-blue-500 text-white p-2 rounded disabled:opacity-30" disabled={!isValid || !walletContext.address}>Stake</button>
     </form>
   );
 }
