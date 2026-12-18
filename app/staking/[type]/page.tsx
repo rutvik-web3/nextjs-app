@@ -4,6 +4,8 @@ import { Suspense } from "react";
 import NotFound from "./not-found";
 import LivePrice from "@/app/components/LivePrice";
 import StakeForm from "@/app/components/StakeForm";
+import Loading from "@/app/components/Loading";
+import { getPrice } from "@/app/lib/prices";
 
 
 type Props = {
@@ -22,25 +24,16 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 
 export default function StakingTypePage(props: Props) {
   return (
-    <Suspense fallback={<p>Loading staking details...</p>}>
+    <Suspense fallback={<Loading/>}>
       <PageContent {...props} />
     </Suspense>
   )
 }
 const COINS: Record<string, string> = {
-  eth: "ethereum",
+  eth: "ethereum-network",
   sol: "solana",
   matic: "matic-network",
 };
-
-async function getPrice(coinId: string) {
-  const res = await fetch(
-    `https://api.coingecko.com/api/v3/simple/price?ids=${coinId}&vs_currencies=usd`
-  );
-  const data = await res.json();
-  if (data?.status?.error_code) return 0;
-  return data[coinId].usd;
-}
 
 async function PageContent({params, searchParams}: Props) {
   const { type } = await params;
@@ -51,6 +44,7 @@ async function PageContent({params, searchParams}: Props) {
   }
   const coinId = COINS[type];
   const price = await getPrice(coinId);
+
   return (
     <div className="flex flex-col flex-1 items-center justify-center">
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-center py-32 px-16">

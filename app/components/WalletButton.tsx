@@ -5,7 +5,7 @@ import { useWallet } from "../context/WalletContext";
 // export default function WalletButton({ wallet, connect, disconnect }: { wallet: string, connect: () => void, disconnect: () => void }) {
 export default function WalletButton() {
     const walletContext = useWallet();
-    console.log("walletContext =", walletContext);
+    // console.log("walletContext =", walletContext);
     return (
         <div>
             {walletContext.address ? (
