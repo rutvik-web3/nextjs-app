@@ -10,6 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Page Not Found",
   }
 }
+
 export default function StakingError({
   error,
   reset,

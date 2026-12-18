@@ -6,6 +6,7 @@ import LivePrice from "@/app/components/LivePrice";
 import StakeForm from "@/app/components/StakeForm";
 import Loading from "@/app/components/Loading";
 import { getPrice } from "@/app/lib/prices";
+import { useWallet } from "@/app/context/WalletContext";
 
 
 type Props = {
@@ -30,7 +31,7 @@ export default function StakingTypePage(props: Props) {
   )
 }
 const COINS: Record<string, string> = {
-  eth: "ethereum-network",
+  eth: "ethereum",
   sol: "solana",
   matic: "matic-network",
 };
@@ -38,6 +39,7 @@ const COINS: Record<string, string> = {
 async function PageContent({params, searchParams}: Props) {
   const { type } = await params;
   const { wallet } = await searchParams;
+  //  const walletContext = useWallet();
   const STAKING_TYPES = ["eth", "sol", "matic"];
   if (!STAKING_TYPES.includes(type)) {
     return <NotFound />;
@@ -51,8 +53,8 @@ async function PageContent({params, searchParams}: Props) {
         <h1>Staking Type : {type}</h1>
         <p>Wallet: {wallet}</p>
         <p>Initial Price: {price} USD</p>
-       <LivePrice coinId={coinId} initialPrice={price} />
-       <StakeForm />
+        <LivePrice coinId={coinId} initialPrice={price} />
+       <StakeForm type={type} />
       </main>
     </div>
   );
