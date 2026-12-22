@@ -49,12 +49,12 @@ async function PageContent({params, searchParams}: Props) {
 
   return (
     <div className="flex flex-col flex-1 items-center justify-center">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-center py-32 px-16">
+      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-center py-16 px-16">
         <h1>Staking Type : {type}</h1>
-        <p>Wallet: {wallet}</p>
+        {/* <p>Wallet: {wallet}</p> */}
         <p>Initial Price: {price} USD</p>
         <LivePrice coinId={coinId} initialPrice={price} />
-       <StakeForm type={type} />
+        <StakeForm type={type} />
       </main>
     </div>
   );

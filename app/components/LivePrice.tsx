@@ -24,7 +24,7 @@ export default function LivePrice({ coinId, initialPrice }: { coinId: string, in
             }
         }
         loadPrice();
-        const id = setInterval(loadPrice, 30000);
+        const id = setInterval(loadPrice, 300000);
         return () => clearInterval(id)
     }, [coinId]);
 
