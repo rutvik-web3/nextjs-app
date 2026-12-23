@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useOptimistic, useRef, useState } from "react";
 import { useWallet } from "../context/WalletContext";
 // import { stake, StakeState, getStakeFromServer } from "../staking/action";
 // import { useFormStatus } from "react-dom";
@@ -41,6 +41,8 @@ export default function StakeForm({ type }: { type: string }) {
       });
   }
 
+  const [optimisticStakes, addOptimistic] = useOptimistic(saveStake, (current, newStake: StakeType) => [...current, newStake]);
+
   useEffect(() => {
     inputRef.current?.focus();
     getStakeList();
@@ -49,7 +51,7 @@ export default function StakeForm({ type }: { type: string }) {
 
   return (
     <>
-      <form className="flex flex-col gap-4" action={saveStake}>
+      <form className="flex flex-col gap-4" action={addOptimistic}>
         <label htmlFor="amount">Amount to stake for wallet {walletContext.address}:</label>
         <input type="hidden" name="type" value={type} />
         <input type="hidden" name="wallet" value={walletContext.address?.toLocaleLowerCase()} />
@@ -72,7 +74,7 @@ export default function StakeForm({ type }: { type: string }) {
       <p className="text-green-600 mt-2">Staked list for wallet {walletContext.address}:</p>
       <div className="hr"></div>
       <ul  className="flex flex-col gap-2 p-5 my-5 border-t border-b bg-amber-50 w-auto">
-        {stakeList.map((stake) => (
+        {optimisticStakes.map((stake) => (
           <li key={stake.id}>
             <span className="font-semibold inline-block min-w-10">{stake.amount}</span>| 
             <span className="font-semibold inline-block min-w-10 px-5">{stake.type.toUpperCase()}</span>| 
