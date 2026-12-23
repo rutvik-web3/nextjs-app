@@ -28,6 +28,7 @@ export default function StakeForm({ type }: { type: string }) {
       });
   }
   function saveStake() {
+    addOptimistic({ type: type, amount: Number(amount), wallet: walletContext.address?.toLocaleLowerCase() });
     setPending(true);
     fetch("/api/stakes", {
       method: "POST",
@@ -41,7 +42,7 @@ export default function StakeForm({ type }: { type: string }) {
       });
   }
 
-  const [optimisticStakes, addOptimistic] = useOptimistic(saveStake, (current, newStake: StakeType) => [...current, newStake]);
+  const [optimisticStakes, addOptimistic] = useOptimistic(stakeList, (current, newStake: stakeType) => [...current, newStake]);
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -51,7 +52,7 @@ export default function StakeForm({ type }: { type: string }) {
 
   return (
     <>
-      <form className="flex flex-col gap-4" action={addOptimistic}>
+      <form className="flex flex-col gap-4" action={saveStake}>
         <label htmlFor="amount">Amount to stake for wallet {walletContext.address}:</label>
         <input type="hidden" name="type" value={type} />
         <input type="hidden" name="wallet" value={walletContext.address?.toLocaleLowerCase()} />
